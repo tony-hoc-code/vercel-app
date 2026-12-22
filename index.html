@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Merry Christmas - Cây Thông Noel 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Charm:ital,wght@0,400;0,700;1,400;1,700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --bg-top: #040914;
@@ -319,49 +323,108 @@
     }
 
     /* Mặt sau (nội dung khi mở thiệp) */
+        /* Mặt trong bức thư: nền hồng sáng + họa tiết Giáng Sinh */
     .card-back {
       transform: rotateY(180deg);
-      background: linear-gradient(160deg, #fffdf7 0%, #fdf3dc 100%);
-      color: #3d2415;
-      padding: 24px 26px;
+      background: linear-gradient(160deg, #ffe6f0 0%, #ffd1e6 55%, #ffc2df 100%);
+      color: #4a2430;
+      padding: 48px 34px 26px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
+      border: 1.5px solid rgba(255, 182, 212, 0.85);
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
     }
 
     .card-back::before {
       content: "";
       position: absolute;
-      inset: 10px;
-      border: 1.5px solid rgba(180, 120, 40, 0.35);
+      inset: 8px;
+      border: 1.5px solid rgba(219, 112, 147, 0.25);
       border-radius: 12px;
       pointer-events: none;
     }
 
+    /* Viền lá thông, nơ đỏ và quả châu ở cạnh trên */
+    .letter-garland-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Người tuyết góc trái dưới */
+    .letter-snowman {
+      position: absolute;
+      bottom: 6px;
+      left: 8px;
+      width: 58px;
+      height: 70px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Cây thông và hộp quà góc phải dưới */
+    .letter-minitree {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      width: 66px;
+      height: 74px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .letter-content {
+      position: relative;
+      z-index: 2;
+      max-width: 280px;
+    }
+
     .card-back h2 {
-      font-family: "Georgia", "Times New Roman", serif;
-      font-size: 1.45rem;
-      color: #991b1b;
-      margin-bottom: 10px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-style: italic;
+      color: #7f1d1d;
+      margin-bottom: 6px;
+      line-height: 1.2;
     }
 
     .card-back p {
-      font-size: 0.94rem;
-      line-height: 1.62;
-      color: #4a2e1b;
-      max-width: 310px;
+      font-family: "Montserrat", sans-serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: #2b111a;
+    }
+
+    .card-back p strong,
+    .card-back p .bold {
+      font-style: italic;
+      font-weight: 800;
+      color: #881337;
     }
 
     .card-signature {
-      margin-top: 14px;
-      font-family: "Georgia", "Times New Roman", serif;
+      margin-top: 8px;
+      font-family: "Montserrat", sans-serif;
       font-style: italic;
-      font-size: 0.95rem;
-      color: #b45309;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #9d174d;
     }
+
+
+
 
     /* Hạt kim tuyến bung ra khi mở thiệp */
     .sparkle-burst {
@@ -379,9 +442,132 @@
       100% { transform: translate(var(--tx), var(--ty)) scale(0.1); opacity: 0; }
     }
 
+        /* ===== HIỆU ỨNG NHẤP NHÁY ĐẦY MÀU SẮC CHO CHỮ MERRY CHRISTMAS ===== */
+    .greeting .letter {
+      display: inline-block;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+      animation: letterRainbow var(--l-dur, 1.8s) ease-in-out infinite;
+      animation-delay: var(--l-delay, 0s);
+    }
+
+    @keyframes letterRainbow {
+      0%, 100% {
+        color: #ff595e;
+        text-shadow: 0 0 8px #ff595e, 0 0 20px #ff595e, 0 0 32px rgba(255, 89, 94, 0.7);
+        transform: translateY(0) scale(1);
+      }
+      25% {
+        color: #ffca3a;
+        text-shadow: 0 0 8px #ffca3a, 0 0 22px #ffca3a, 0 0 34px rgba(255, 202, 58, 0.75);
+        transform: translateY(-2px) scale(1.06);
+      }
+      50% {
+        color: #4ade80;
+        text-shadow: 0 0 8px #4ade80, 0 0 22px #4ade80, 0 0 34px rgba(74, 222, 128, 0.75);
+        transform: translateY(0) scale(1);
+      }
+      75% {
+        color: #38bdf8;
+        text-shadow: 0 0 8px #38bdf8, 0 0 22px #38bdf8, 0 0 34px rgba(56, 189, 248, 0.75);
+        transform: translateY(-2px) scale(1.06);
+      }
+      90% {
+        color: #f472b6;
+        text-shadow: 0 0 8px #f472b6, 0 0 22px #f472b6, 0 0 34px rgba(244, 114, 182, 0.75);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Khi tắt đèn trên thanh điều khiển thì chữ cũng dịu lại */
+    body.lights-off .greeting .letter {
+      animation: none;
+      color: #e2e8f0;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.25);
+      transform: none;
+    }
+
+    /* Chế độ sôi động: chữ nhấp nháy nhanh hơn */
+    body.mode-lively .greeting .letter {
+      animation-duration: 0.75s;
+    }
+
+        /* ===== VÒNG LÁ CÂY VÀ NƠ VÀNG TRÊN BÌA THIỆP ===== */
+    .wreath-seal {
+      width: 86px;
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 12px rgba(250, 204, 21, 0.35));
+      transition: transform 0.28s ease;
+    }
+
+    .envelope-stage:hover .wreath-seal {
+      transform: scale(1.1) rotate(-4deg);
+    }
+
+        /* ===== DẢI ĐÈN LED CỐ ĐỊNH ĐẦU TRANG ===== */
+    .top-garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 92px;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .top-garland svg {
+      width: 100%;
+      height: 92px;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+    }
+
+    .garland-bulb {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation:
+        garlandTwinkle var(--gb-dur, 1.3s) ease-in-out infinite,
+        garlandColorCycle var(--gc-dur, 3.2s) steps(1, end) infinite;
+      animation-delay: var(--gb-delay, 0s), var(--gc-delay, 0s);
+    }
+
+    @keyframes garlandTwinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.86); }
+      50% { opacity: 1; transform: scale(1.22); }
+    }
+
+    @keyframes garlandColorCycle {
+      0%   { fill: #ff3b3b; filter: drop-shadow(0 0 7px #ff3b3b); }
+      25%  { fill: #ffd43b; filter: drop-shadow(0 0 7px #ffd43b); }
+      50%  { fill: #40c057; filter: drop-shadow(0 0 7px #40c057); }
+      75%  { fill: #339af0; filter: drop-shadow(0 0 7px #339af0); }
+    }
+
   </style>
 </head>
 <body>
+
+    <!-- DẢI ĐÈN LED CỐ ĐỊNH ĐẦU TRANG -->
+  <header class="top-garland" aria-hidden="true">
+    <svg id="top-garland-svg" viewBox="0 0 1200 92">
+      <defs>
+        <filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="3.2" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <g id="garland-bulbs"></g>
+    </svg>
+  </header>
+
+
   <div class="sky-stars" id="sky-stars" aria-hidden="true"></div>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <div class="snow-ground" aria-hidden="true"></div>
@@ -391,7 +577,7 @@
       <canvas id="tree-canvas" aria-label="Cây thông Noel 3D xoay vòng tròn với bướm phát sáng"></canvas>
     </div>
     <h1 class="greeting">Merry Christmas!</h1>
-    <p class="sub-greeting">Chúc bạn một mùa Giáng Sinh an lành và ấm áp</p>
+    <p class="sub-greeting"></p>
   </main>
 
   <nav class="controls" aria-label="Điều khiển hiệu ứng">
@@ -420,20 +606,135 @@
       <div class="card-3d" id="card-3d">
         <!-- Mặt trước -->
         <div class="card-face card-front">
-          <div class="wax-seal">★</div>
+                    <!-- Vòng lá nguyệt quế và nơ vàng -->
+          <div class="wreath-seal" aria-hidden="true">
+            <svg viewBox="0 0 100 100" width="84" height="84">
+              <defs>
+                <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#22c55e" />
+                  <stop offset="55%" stop-color="#15803d" />
+                  <stop offset="100%" stop-color="#052e16" />
+                </linearGradient>
+                <linearGradient id="bowGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="50%" stop-color="#facc15" />
+                  <stop offset="100%" stop-color="#b45309" />
+                </linearGradient>
+              </defs>
+
+              <!-- Vòng lá cây nguyệt quế -->
+              <circle cx="50" cy="52" r="32" fill="none" stroke="url(#leafGrad)" stroke-width="11" stroke-linecap="round" />
+              <circle cx="50" cy="52" r="32" fill="none" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 10" stroke-linecap="round" opacity="0.65" />
+
+              <!-- Điểm xuyết quả châu đỏ nhỏ trên vòng lá -->
+              <circle cx="24" cy="40" r="3.2" fill="#ef4444" />
+              <circle cx="76" cy="40" r="3.2" fill="#ef4444" />
+              <circle cx="30" cy="74" r="3.2" fill="#ef4444" />
+              <circle cx="70" cy="74" r="3.2" fill="#ef4444" />
+              <circle cx="50" cy="84" r="3.2" fill="#ef4444" />
+
+              <!-- Cái nơ màu vàng ở đỉnh vòng lá -->
+              <g>
+                <!-- Dải ruy băng rủ xuống -->
+                <path d="M46 24 L37 44 L44 40 L49 26 Z" fill="url(#bowGrad)" />
+                <path d="M54 24 L63 44 L56 40 L51 26 Z" fill="url(#bowGrad)" />
+                <!-- Hai cánh nơ -->
+                <path d="M50 22 C36 8, 22 18, 28 28 C33 34, 43 28, 50 22 Z" fill="url(#bowGrad)" stroke="#92400e" stroke-width="0.8" />
+                <path d="M50 22 C64 8, 78 18, 72 28 C67 34, 57 28, 50 22 Z" fill="url(#bowGrad)" stroke="#92400e" stroke-width="0.8" />
+                <!-- Nút thắt giữa nơ -->
+                <circle cx="50" cy="22" r="5" fill="#fde047" stroke="#92400e" stroke-width="0.9" />
+              </g>
+            </svg>
+          </div>
+
           <div class="front-title">Thiệp Giáng Sinh</div>
-          <div class="front-sub">Gửi tặng bạn một lời chúc ấm áp</div>
+          <div class="front-sub"></div>
         </div>
 
         <!-- Mặt trong khi lật mở -->
+                <!-- Mặt trong khi lật mở -->
         <div class="card-face card-back">
-          <h2>Merry Christmas!</h2>
-          <p>
-            Chúc bạn một mùa Giáng Sinh thật an lành, ấm áp bên gia đình và những người thương yêu.
-            Mong rằng năm mới sẽ mang đến thật nhiều niềm vui, sức khỏe và thành công!
-          </p>
-          <div class="card-signature">— Giáng Sinh An Lành —</div>
+          <!-- Viền lá thông, nơ đỏ & quả châu ở cạnh trên -->
+          <svg class="letter-garland-top" viewBox="0 0 390 62" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Nhánh lá thông xanh -->
+            <path d="M-5,0 Q45,30 100,10 Q150,36 195,18 Q240,36 290,10 Q345,30 395,0 L395,0 L-5,0 Z" fill="#15803d"/>
+            <path d="M0,4 Q50,24 105,8 Q155,30 195,16 Q235,30 285,8 Q340,24 390,4" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 6"/>
+            <!-- Bông tuyết nhỏ -->
+            <circle cx="152" cy="14" r="3" fill="#ffffff" opacity="0.9"/>
+            <circle cx="242" cy="14" r="3" fill="#ffffff" opacity="0.9"/>
+            <!-- Quả châu treo -->
+            <line x1="28" y1="16" x2="28" y2="30" stroke="#9ca3af" stroke-width="1"/>
+            <circle cx="28" cy="34" r="6" fill="#dc2626"/>
+            <line x1="138" y1="20" x2="138" y2="32" stroke="#9ca3af" stroke-width="1"/>
+            <circle cx="138" cy="36" r="6.5" fill="#2563eb"/>
+            <line x1="158" y1="24" x2="158" y2="38" stroke="#9ca3af" stroke-width="1"/>
+            <circle cx="158" cy="42" r="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+            <line x1="234" y1="24" x2="234" y2="38" stroke="#9ca3af" stroke-width="1"/>
+            <circle cx="234" cy="42" r="6.5" fill="#dc2626"/>
+            <line x1="254" y1="20" x2="254" y2="32" stroke="#9ca3af" stroke-width="1"/>
+            <circle cx="254" cy="36" r="6" fill="#eab308"/>
+            <line x1="362" y1="16" x2="362" y2="30" stroke="#9ca3af" stroke-width="1"/>
+            <circle cx="362" cy="34" r="6" fill="#dc2626"/>
+            <!-- Nơ đỏ ở chính giữa -->
+            <g transform="translate(195, 22)">
+              <path d="M-2,2 L-10,18 L-4,15 L0,4 Z" fill="#b91c1c"/>
+              <path d="M2,2 L10,18 L4,15 L0,4 Z" fill="#b91c1c"/>
+              <path d="M0,0 C-12,-10 -20,2 -12,10 C-6,12 -2,6 0,0 Z" fill="#ef4444" stroke="#991b1b" stroke-width="0.8"/>
+              <path d="M0,0 C12,-10 20,2 12,10 C6,12 2,6 0,0 Z" fill="#ef4444" stroke="#991b1b" stroke-width="0.8"/>
+              <circle cx="0" cy="0" r="3.5" fill="#dc2626"/>
+            </g>
+          </svg>
+
+          <!-- Người tuyết góc trái dưới -->
+          <svg class="letter-snowman" viewBox="0 0 64 78" aria-hidden="true">
+            <circle cx="32" cy="57" r="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="32" cy="34" r="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+            <!-- Khăn quàng xanh -->
+            <rect x="22" y="42" width="20" height="5" rx="2.5" fill="#16a34a"/>
+            <path d="M36,45 L41,56 L36,57 L33,46 Z" fill="#15803d"/>
+            <!-- Tay cành cây -->
+            <path d="M21,49 L8,41 M43,49 L56,41" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+            <!-- Mũ đen viền đỏ -->
+            <rect x="19" y="22" width="26" height="4" rx="2" fill="#1f2937"/>
+            <rect x="24" y="10" width="16" height="13" rx="2" fill="#1f2937"/>
+            <rect x="24" y="19" width="16" height="3" fill="#dc2626"/>
+            <!-- Mắt & mũi cà rốt -->
+            <circle cx="28" cy="31" r="1.5" fill="#1f2937"/>
+            <circle cx="36" cy="31" r="1.5" fill="#1f2937"/>
+            <polygon points="32,33 42,35 32,37" fill="#f97316"/>
+          </svg>
+
+          <!-- Cây thông nhỏ & hộp quà góc phải dưới -->
+          <svg class="letter-minitree" viewBox="0 0 72 80" aria-hidden="true">
+            <rect x="33" y="60" width="6" height="12" fill="#78350f"/>
+            <polygon points="36,12 16,38 56,38" fill="#15803d"/>
+            <polygon points="36,24 12,50 60,50" fill="#16a34a"/>
+            <polygon points="36,36 8,64 64,64" fill="#15803d"/>
+            <polygon points="36,6 38,11 43,11 39,14 40,19 36,16 32,19 33,14 29,11 34,11" fill="#facc15"/>
+            <!-- Quả châu nhỏ -->
+            <circle cx="28" cy="34" r="2.2" fill="#ef4444"/>
+            <circle cx="44" cy="40" r="2.2" fill="#facc15"/>
+            <circle cx="22" cy="54" r="2.2" fill="#38bdf8"/>
+            <circle cx="48" cy="56" r="2.2" fill="#ef4444"/>
+            <circle cx="35" cy="48" r="2.2" fill="#facc15"/>
+            <!-- Hộp quà dưới gốc cây -->
+            <rect x="10" y="62" width="14" height="12" rx="1" fill="#2563eb"/>
+            <rect x="16" y="62" width="2.5" height="12" fill="#facc15"/>
+            <rect x="46" y="63" width="13" height="11" rx="1" fill="#facc15"/>
+            <rect x="51.5" y="63" width="2.2" height="11" fill="#dc2626"/>
+          </svg>
+
+          <!-- Nội dung lời chúc -->
+          <div class="letter-content">
+            <h2>Merry Christmas, Uyên Nhi!</h2>
+            <p>
+              Chúc bẹn Giáng Sinh an lành, ấm áp, tràn ngập iu thương, hạnh phúc.
+              Chúc bẹn tất cả trừ vất vả, cười nhìu hơn và mong những điều tốt đẹp sẽ luôn đến với bẹn nhé!
+            </p>
+            <div class="card-signature">—  —</div>
+          </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -441,6 +742,82 @@
 
   <script>
     (function () {
+            // Dải đèn LED đầu trang: giữ nguyên kích thước thật khi co giãn màn hình
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const garlandSvg = document.getElementById("top-garland-svg");
+      const bulbsGroup = document.getElementById("garland-bulbs");
+      const bulbPalette = ["#ff3b3b", "#ffd43b", "#40c057", "#339af0"];
+      const GARLAND_HEIGHT = 92;
+      const SPAN_WIDTH = 300; // Chiều rộng cố định của 1 nhịp dây (px)
+      const SAG = 42;         // Độ võng cố định của dây (px)
+
+      function renderGarland() {
+        const width = Math.max(320, window.innerWidth);
+        garlandSvg.setAttribute("viewBox", `0 0 ${width} ${GARLAND_HEIGHT}`);
+
+        // Xóa dây và bóng cũ trước khi vẽ lại theo kích thước mới
+        garlandSvg.querySelectorAll("path.garland-wire").forEach((el) => el.remove());
+        bulbsGroup.innerHTML = "";
+
+        const spanCount = Math.ceil(width / SPAN_WIDTH);
+        let d = `M -10 8`;
+        let bulbIdx = 0;
+
+        for (let s = 0; s < spanCount; s++) {
+          const x0 = s * SPAN_WIDTH;
+          const x1 = (s + 1) * SPAN_WIDTH;
+          const midX = (x0 + x1) / 2;
+          d += ` Q ${midX} ${8 + SAG * 2} ${x1} 8`;
+
+          const bulbsInSpan = 9;
+          for (let i = 0; i < bulbsInSpan; i++) {
+            const t = (i + 0.5) / bulbsInSpan;
+            const x = x0 + SPAN_WIDTH * t;
+            const y = 8 + Math.sin(t * Math.PI) * SAG + 4;
+            const color = bulbPalette[bulbIdx % bulbPalette.length];
+
+            // Đui đèn
+            const cap = document.createElementNS(SVG_NS, "rect");
+            cap.setAttribute("x", (x - 2.6).toFixed(1));
+            cap.setAttribute("y", (y - 3).toFixed(1));
+            cap.setAttribute("width", "5.2");
+            cap.setAttribute("height", "4");
+            cap.setAttribute("rx", "1");
+            cap.setAttribute("fill", "#e2e8f0");
+            bulbsGroup.appendChild(cap);
+
+            // Bóng đèn nhấp nháy 4 màu
+            const bulb = document.createElementNS(SVG_NS, "ellipse");
+            bulb.setAttribute("cx", x.toFixed(1));
+            bulb.setAttribute("cy", (y + 5.5).toFixed(1));
+            bulb.setAttribute("rx", "4.8");
+            bulb.setAttribute("ry", "6.8");
+            bulb.setAttribute("fill", color);
+            bulb.setAttribute("class", "garland-bulb");
+            bulb.style.setProperty("--gb-dur", `${(1.1 + (bulbIdx % 4) * 0.25).toFixed(2)}s`);
+            bulb.style.setProperty("--gb-delay", `${(bulbIdx * 0.14).toFixed(2)}s`);
+            bulb.style.setProperty("--gc-dur", "3.2s");
+            bulb.style.setProperty("--gc-delay", `${-(bulbIdx * 0.35).toFixed(2)}s`);
+            bulbsGroup.appendChild(bulb);
+            bulbIdx++;
+          }
+        }
+
+        // Vẽ sợi dây đỏ nằm dưới các bóng đèn
+        const wire = document.createElementNS(SVG_NS, "path");
+        wire.setAttribute("d", d);
+        wire.setAttribute("fill", "none");
+        wire.setAttribute("stroke", "#ff3b3b");
+        wire.setAttribute("stroke-width", "2.8");
+        wire.setAttribute("stroke-linecap", "round");
+        wire.setAttribute("filter", "url(#neonGlow)");
+        wire.setAttribute("class", "garland-wire");
+        garlandSvg.insertBefore(wire, bulbsGroup);
+      }
+
+      renderGarland();
+      window.addEventListener("resize", renderGarland);
+
       // 1. Bầu trời sao
       const skyStars = document.getElementById("sky-stars");
       for (let i = 0; i < 80; i++) {
@@ -868,6 +1245,28 @@
           e.preventDefault();
           toggleCard();
         }
+      });
+            // 6. Tách từng chữ cái của "Merry Christmas!" để nhấp nháy đầy màu sắc
+      const greetingEl = document.querySelector(".greeting");
+      if (greetingEl) {
+        const text = greetingEl.textContent.trim();
+        greetingEl.textContent = "";
+        [...text].forEach((ch, idx) => {
+          const span = document.createElement("span");
+          span.className = "letter";
+          span.textContent = ch === " " ? "\u00A0" : ch;
+          span.style.setProperty("--l-delay", `${(idx * 0.12).toFixed(2)}s`);
+          span.style.setProperty("--l-dur", "2.2s");
+          greetingEl.appendChild(span);
+        });
+      }
+
+      // Đồng bộ chữ với nút Bật/Tắt đèn & Kiểu đèn
+      btnLights.addEventListener("click", () => {
+        document.body.classList.toggle("lights-off", !lightsOn);
+      });
+      btnMode.addEventListener("click", () => {
+        document.body.classList.toggle("mode-lively", mode === "lively");
       });
 
     })();
